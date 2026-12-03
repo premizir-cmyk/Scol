@@ -16,7 +16,6 @@
     --accent-glow: rgba(59, 130, 246, 0.25);
     --green: #10b981;
     --green-glow: rgba(16, 185, 129, 0.2);
-    --orange: #f59e0b;
     --text: #f3f4f6;
     --muted: #9ca3af;
   }
@@ -39,7 +38,6 @@
     gap: 12px;
   }
 
-  /* Верхняя панель */
   .header {
     display: flex;
     justify-content: space-between;
@@ -57,6 +55,7 @@
     font-size: 22px;
     font-weight: 700;
     letter-spacing: 0.5px;
+    font-variant-numeric: tabular-nums;
   }
 
   .live-date {
@@ -81,7 +80,6 @@
     border-color: var(--accent);
   }
 
-  /* Главная карточка (Виджет) */
   .hero-card {
     background: linear-gradient(145deg, #1b1e26 0%, #12141a 100%);
     border: 1px solid var(--card-border);
@@ -150,7 +148,6 @@
     margin-bottom: 14px;
   }
 
-  /* Прогресс-бар */
   .progress-wrap {
     width: 100%;
     height: 6px;
@@ -172,7 +169,6 @@
     background: var(--green);
   }
 
-  /* Блок "Дальше" */
   .next-box {
     background: rgba(0, 0, 0, 0.35);
     border: 1px solid rgba(255, 255, 255, 0.06);
@@ -200,7 +196,6 @@
     color: var(--text);
   }
 
-  /* Дни недели */
   .days-bar {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -236,7 +231,6 @@
     margin: 3px auto 0;
   }
 
-  /* Список уроков */
   .lessons-list {
     display: flex;
     flex-direction: column;
@@ -299,7 +293,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Компактный режим для виджета рабочего стола */
   body.widget-mode {
     padding: 6px;
     justify-content: center;
@@ -325,7 +318,6 @@
     <button class="compact-btn" id="modeToggle" onclick="toggleWidgetMode()">Виджет-режим</button>
   </div>
 
-  <!-- Главная карточка статуса -->
   <div class="hero-card is-free" id="heroCard">
     <div class="status-row">
       <span class="badge" id="statusBadge">Загрузка</span>
@@ -339,7 +331,6 @@
     <div class="next-box" id="nextBox"></div>
   </div>
 
-  <!-- Кнопки дней недели -->
   <div class="days-bar" id="daysBar">
     <button class="day-btn" data-day="1" onclick="selectDay(1)">ПН</button>
     <button class="day-btn" data-day="2" onclick="selectDay(2)">ВТ</button>
@@ -348,11 +339,10 @@
     <button class="day-btn" data-day="5" onclick="selectDay(5)">ПТ</button>
   </div>
 
-  <!-- Полное расписание выбранного дня -->
   <div class="lessons-list" id="lessonsList"></div>
 
 <script>
-// Твое расписание со скриншотов (1 = ПН, 5 = ПТ)
+// 1 = Понедельник, 2 = Вторник, 3 = Среда, 4 = Четверг, 5 = Пятница
 const SCHEDULE = {
   1: [
     { name: "Физика", start: "08:30", end: "09:10" },
@@ -469,10 +459,9 @@ function renderList() {
 
 function updateUI() {
   const now = new Date();
-  const day = now.getDay(); // 0 = ВС, 1 = ПН ... 6 = СБ
+  const day = now.getDay();
   const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
 
-  // Часы в шапке
   document.getElementById("liveTime").textContent =
     `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
   document.getElementById("liveDate").textContent =
@@ -494,7 +483,6 @@ function updateUI() {
   card.className = "hero-card";
   const lessons = SCHEDULE[day];
 
-  // Выходные (СБ или ВС)
   if (!lessons) {
     card.classList.add("is-free");
     badge.textContent = "Выходной";
@@ -514,7 +502,6 @@ function updateUI() {
   const firstStart = toSec(lessons[0].start);
   const lastEnd = toSec(lessons[lessons.length - 1].end);
 
-  // 1. Утро до 1-го урока
   if (nowSec < firstStart) {
     card.classList.add("is-free");
     badge.textContent = "До начала уроков";
@@ -531,7 +518,6 @@ function updateUI() {
     return;
   }
 
-  // 2. Уроки закончились
   if (nowSec >= lastEnd) {
     const nextDayNum = day === 5 ? 1 : day + 1;
     const nextDayName = day === 5 ? "Понедельник" : DAY_NAMES[nextDayNum];
@@ -552,14 +538,12 @@ function updateUI() {
     return;
   }
 
-  // 3. Поиск текущего урока или перемены
   progressWrap.style.display = "block";
   for (let i = 0; i < lessons.length; i++) {
     const cur = lessons[i];
     const s = toSec(cur.start);
     const e = toSec(cur.end);
 
-    // Идет урок
     if (nowSec >= s && nowSec < e) {
       const pct = ((nowSec - s) / (e - s)) * 100;
       card.classList.add("is-lesson");
@@ -591,7 +575,6 @@ function updateUI() {
       break;
     }
 
-    // Идет перемена
     if (i + 1 < lessons.length) {
       const nxt = lessons[i + 1];
       const nextS = toSec(nxt.start);
