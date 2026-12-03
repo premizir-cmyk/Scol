@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,6 +6,9 @@
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Расписание</title>
 <style>
   :root {
@@ -343,7 +345,6 @@
   <div class="lessons-list" id="lessonsList"></div>
 
 <script>
-// 1 = Понедельник, 2 = Вторник, 3 = Среда, 4 = Четверг, 5 = Пятница
 const SCHEDULE = {
   1: [
     { name: "Физика", start: "08:30", end: "09:10" },
@@ -372,21 +373,21 @@ const SCHEDULE = {
     { name: "Физика", start: "13:10", end: "13:50" }
   ],
   4: [
-    { name: "Русский язык", start: "08:00", end: "08:40" },
-    { name: "Вероятность и статистика", start: "08:50", end: "09:30" },
-    { name: "Литература", start: "09:40", end: "10:20" },
-    { name: "Физкультура", start: "10:40", end: "11:20" },
-    { name: "Физика", start: "11:30", end: "12:10" },
-    { name: "Англ. яз.", start: "12:20", end: "13:00" },
-    { name: "УК Практикум по математике", start: "13:10", end: "13:50" }
-  ],
-  5: [
     { name: "ОБЗР", start: "08:00", end: "08:40" },
     { name: "Информатика", start: "08:50", end: "09:30" },
     { name: "Литература", start: "09:40", end: "10:20" },
     { name: "Англ. яз.", start: "10:40", end: "11:20" },
     { name: "Геометрия", start: "11:30", end: "12:10" },
     { name: "Химия", start: "12:20", end: "13:00" }
+  ],
+  5: [
+    { name: "Русский язык", start: "08:00", end: "08:40" },
+    { name: "Вероятность и статистика", start: "08:50", end: "09:30" },
+    { name: "История", start: "09:40", end: "10:20" },
+    { name: "Физкультура", start: "10:40", end: "11:20" },
+    { name: "Физика", start: "11:30", end: "12:10" },
+    { name: "Англ. яз.", start: "12:20", end: "13:00" },
+    { name: "УК Практикум по математике", start: "13:10", end: "13:50" }
   ]
 };
 
